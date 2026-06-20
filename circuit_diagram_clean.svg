@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="700" viewBox="0 0 1000 700">
+  <style>
+    .title { font: bold 18px sans-serif; fill:#222; }
+    .label { font: 13px sans-serif; fill:#111; }
+    .sub { font: 11px sans-serif; fill:#333; }
+    .comp { fill:#f7f9fc; stroke:#2b2b2b; stroke-width:1.2; rx:6; }
+    .pin { fill:#fff; stroke:#333; stroke-width:0.8; }
+    .wire-5v { stroke:#d9534f; stroke-width:3; }   /* red */
+    .wire-gnd { stroke:#444; stroke-width:3; }     /* dark */
+    .wire-sig { stroke:#0275d8; stroke-width:2.5; }/* blue */
+    .dot { fill:#000; }
+  </style>
+
+  <!-- Title -->
+  <text x="24" y="34" class="title">Raspberry Pi 智能门禁 — 清晰接线图（示意）</text>
+
+  <!-- Raspberry Pi block -->
+  <rect x="30" y="70" width="260" height="360" class="comp"/>
+  <text x="48" y="100" class="label">Raspberry Pi (3B+/4)</text>
+  <text x="48" y="122" class="sub">主要引脚（示例）</text>
+  <text x="48" y="144" class="sub">5V → Pin 2/4</text>
+  <text x="48" y="162" class="sub">GND → Pin 6/14/20</text>
+  <text x="48" y="180" class="sub">GPIO17 → PIR OUT</text>
+  <text x="48" y="198" class="sub">GPIO27 → Buzzer (drive)</text>
+  <text x="48" y="216" class="sub">GPIO22/23/24 → RGB R/G/B</text>
+  <text x="48" y="234" class="sub">GPIOxx → Relay IN</text>
+
+  <!-- 5V and GND rails from Pi -->
+  <line x1="290" y1="260" x2="380" y2="260" class="wire-5v"/>
+  <text x="384" y="264" class="sub">5V</text>
+  <line x1="290" y1="280" x2="380" y2="280" class="wire-gnd"/>
+  <text x="384" y="284" class="sub">GND</text>
+
+  <!-- Camera -->
+  <rect x="420" y="70" width="220" height="70" class="comp"/>
+  <text x="438" y="96" class="label">Camera Module (CSI / USB)</text>
+  <text x="438" y="116" class="sub">CSI ribbon 或 USB</text>
+  <line x1="290" y1="120" x2="420" y2="105" class="wire-sig"/>
+  <text x="424" y="102" class="sub">CSI / USB</text>
+
+  <!-- PIR -->
+  <rect x="420" y="160" width="220" height="64" class="comp"/>
+  <text x="438" y="186" class="label">PIR 模块 (HC-SR501)</text>
+  <text x="438" y="204" class="sub">VCC → 5V；GND → GND；OUT → GPIO17</text>
+  <!-- Wires: VCC, GND, OUT -->
+  <line x1="380" y1="260" x2="420" y2="190" class="wire-5v"/>
+  <line x1="380" y1="280" x2="420" y2="210" class="wire-gnd"/>
+  <line x1="290" y1="190" x2="420" y2="220" class="wire-sig"/>
+  <text x="300" y="184" class="sub">GPIO17</text>
+
+  <!-- Buzzer + NPN driver -->
+  <rect x="420" y="260" width="300" height="100" class="comp"/>
+  <text x="438" y="286" class="label">蜂鸣器驱动（NPN）</text>
+  <text x="438" y="304" class="sub">GPIO27 → 基极（1kΩ）；集电极驱动 Buzzer -；Buzzer+ → 5V</text>
+  <line x1="380" y1="260" x2="520" y2="290" class="wire-5v"/>
+  <line x1="290" y1="230" x2="500" y2="320" class="wire-sig"/>
+  <text x="300" y="226" class="sub">GPIO27</text>
+
+  <!-- RGB LED -->
+  <rect x="420" y="380" width="300" height="92" class="comp"/>
+  <text x="438" y="404" class="label">RGB LED / WS2812</text>
+  <text x="438" y="424" class="sub">普通 RGB：R/G/B 各经 220Ω → GPIO22/23/24；WS2812：数据线加 470Ω</text>
+  <line x1="290" y1="300" x2="520" y2="420" class="wire-5v"/>
+  <line x1="290" y1="280" x2="520" y2="440" class="wire-gnd"/>
+  <line x1="320" y1="340" x2="520" y2="420" class="wire-sig"/>
+  <text x="300" y="336" class="sub">GPIO22/23/24</text>
+
+  <!-- Relay for door lock -->
+  <rect x="760" y="70" width="200" height="110" class="comp"/>
+  <text x="776" y="96" class="label">继电器模块（门锁）</text>
+  <text x="776" y="114" class="sub">IN ← GPIO（通过驱动）；COM/NO/NC 连接门锁电源</text>
+  <line x1="520" y1="320" x2="760" y2="120" class="wire-sig"/>
+  <text x="610" y="120" class="sub">GPIO → Relay IN</text>
+  <line x1="520" y1="290" x2="760" y2="100" class="wire-5v"/>
+
+  <!-- Display -->
+  <rect x="760" y="200" width="200" height="82" class="comp"/>
+  <text x="776" y="226" class="label">显示器（HDMI / SPI TFT）</text>
+  <text x="776" y="246" class="sub">HDMI 或 SPI 接入 Pi</text>
+  <line x1="290" y1="140" x2="760" y2="220" class="wire-sig" />
+
+  <!-- MicroSD note -->
+  <rect x="760" y="310" width="200" height="64" class="comp"/>
+  <text x="776" y="336" class="label">MicroSD (系统与数据)</text>
+  <text x="776" y="356" class="sub">建议 32GB，注意写入寿命与轮转</text>
+
+  <!-- Ground connection visual -->
+  <line x1="420" y1="500" x2="760" y2="500" class="wire-gnd"/>
+  <text x="766" y="504" class="sub">所有模块共地 (GND)</text>
+
+  <!-- Notes box -->
+  <rect x="30" y="460" width="680" height="190" fill="#fffef6" stroke="#c2a16a" rx="6"/>
+  <text x="48" y="486" class="label">快速注意事项</text>
+  <text x="48" y="506" class="sub">• GPIO 为 3.3V，若传感器输出 5V（PIR OUT）需电平转换或使用开路集电极/分压。</text>
+  <text x="48" y="526" class="sub">• Buzzer/继电器 等需用 NPN/Driver/继电器模块 驱动，并加反向二极管保护。</text>
+  <text x="48" y="546" class="sub">• WS2812 等需稳定 5V 电源并在电源端加 1000µF 电容，数据线上串 470Ω。</text>
+  <text x="48" y="566" class="sub">• 摄像头推荐官方 CSI 模块以降低延迟，夜间识别需补光或红外摄像头。</text>
+  <text x="48" y="586" class="sub">• 完成接线前断电校验，共地并避免直接驱动高电流负载。</text>
+
+  <!-- Footer -->
+  <text x="730" y="660" class="sub">示意图仅用于课程设计，生产级请用电气 CAD 绘制并经硬件工程师审核。</text>
+</svg>
